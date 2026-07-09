@@ -1,98 +1,240 @@
-# 🍷 Wine Quality Classification using Machine Learning
+# Wine Quality Classification with Classical Machine Learning
 
-## 📌 Overview
-This project predicts **wine quality** based on **physicochemical properties** using machine learning. It explores multiple classifiers and evaluates their effectiveness in identifying wine quality categories (Poor, Average, Good, Excellent). The best-performing model (**Random Forest**) achieved an **accuracy of 74.45%**.
-
----
-
-## 📂 Dataset
-- **Source:** [Wine Quality Dataset on Kaggle](https://www.kaggle.com/datasets/rajyellow46/wine-quality)
-- **Features:**
-  - Fixed acidity, volatile acidity, citric acid, residual sugar, chlorides, free sulfur dioxide, total sulfur dioxide, density, pH, sulphates, alcohol.
-  - **Target variable:** Wine quality (originally scored 0-9, reclassified into 4 categories).
+A supervised machine-learning project that predicts wine quality categories from physicochemical measurements. The project compares several classical classifiers and uses model evaluation plus feature-importance analysis to understand which chemical properties are most associated with wine-quality prediction.
 
 ---
 
-## 🚀 Methodology
-1. **Data Preprocessing**
-   - Handling **missing values** and **duplicate rows**.
-   - Removing irrelevant features with low correlation.
-   - Encoding **wine quality into four categories**:
-     - **0:** Poor (0-5)
-     - **1:** Average (5-6]
-     - **2:** Good (6-7]
-     - **3:** Excellent (7-9]
+## Project objective
 
-2. **Balancing Classes**
-   - **SMOTE (Synthetic Minority Oversampling Technique)** was used to balance the dataset.
+The goal is not only to train a classifier, but to answer a practical analytics question:
 
-3. **Model Selection**
-   - Multiple classifiers were tested:
-     - ✅ **Random Forest** (🏆 Best Model)
-     - 🔹 Support Vector Machine (SVM)
-     - 🔹 K-Nearest Neighbors (KNN)
-     - 🔹 Decision Tree (DT)
+> Can measurable physicochemical properties help classify wine quality in a way that supports quality-control, product evaluation, or inventory decision-making?
 
-4. **Hyperparameter Tuning**
-   - Optimized **Random Forest** with:
-     - `n_estimators = 200`
-     - `max_depth = 30`
-     - `min_samples_split = 2`
-     - `min_samples_leaf = 1`
-     - `max_features = 'auto'`
+This project demonstrates a complete classical machine-learning workflow:
+
+1. Data cleaning
+2. Feature analysis
+3. Class rebalancing
+4. Model comparison
+5. Hyperparameter tuning
+6. Performance evaluation
+7. Feature-importance interpretation
 
 ---
 
-## 📊 Results & Performance
+## Dataset
 
-| Classifier      | Precision | Recall | F1 Score | Accuracy  |
-|----------------|-----------|--------|----------|-----------|
-| **Random Forest** | **0.73**   | **0.74** | **0.73**  | **74.45%** |
-| SVM            | 0.45      | 0.48   | 0.45     | 47.88%    |
-| K-Nearest      | 0.64      | 0.65   | 0.64     | 65.31%    |
-| Decision Tree  | 0.63      | 0.63   | 0.63     | 63.47%    |
+- **Dataset:** Wine Quality Dataset from Kaggle
+- **Observations:** Red and white wine samples
+- **Features:** 11 physicochemical variables
+- **Target:** Wine quality score, reclassified into four categories
 
-### 🔹 Key Insights:
-- **Alcohol, sulphates, and citric acid** are the most influential features.
-- **Class 3 (Excellent wines) were the easiest to classify.**
-- **Poor and Average wines** had lower AUC scores due to overlapping feature distributions.
+### Features used
 
+- Fixed acidity
+- Volatile acidity
+- Citric acid
+- Residual sugar
+- Chlorides
+- Free sulfur dioxide
+- Total sulfur dioxide
+- Density
+- pH
+- Sulphates
+- Alcohol
 
----
+### Target transformation
 
-## 📊 Data Visualizations
+The original wine-quality score is transformed into four classes:
 
-
-### 🔹 **1. Quality Distribution Before & After Preprocessing**
-- **Before Preprocessing:**  
-  ![Quality Distribution Before](Image/Quality_Score_Distribution_Before.png)  
-
-<br>
-
-- **After Preprocessing (Class Rebalancing with SMOTE):**  
-  ![Quality Distribution After](Image/Quality_Score_Distribution_After.png)
----
-
-### 🔹 **2. Correlation Heatmap**
-- This heatmap shows relationships between features.
-  ![Correlation Heatmap](Image/Correlation_Heatmap.png)
+| Class | Meaning | Score range |
+|---:|---|---|
+| 0 | Poor | 0-5 |
+| 1 | Average | 5-6 |
+| 2 | Good | 6-7 |
+| 3 | Excellent | 7-9 |
 
 ---
 
-### 🔹 **3. Feature Importance**
-- The most influential features in predicting wine quality.
-  ![Feature Importance](Image/Feature_Importance_Chart.png)
+## Methodology
+
+### 1. Data preprocessing
+
+The preprocessing pipeline includes:
+
+- Handling missing values
+- Removing duplicate rows
+- Inspecting class distribution
+- Encoding the target variable into quality classes
+- Removing weak or irrelevant features where appropriate
+- Preparing the dataset for supervised classification
+
+### 2. Class balancing
+
+The dataset contains imbalanced quality classes. SMOTE is used to create a more balanced training set, reducing the risk that the model simply learns the majority class.
+
+### 3. Model comparison
+
+The project compares four classical machine-learning classifiers:
+
+- Random Forest
+- Support Vector Machine
+- K-Nearest Neighbors
+- Decision Tree
+
+### 4. Hyperparameter tuning
+
+The best-performing model is optimized through hyperparameter tuning. The selected Random Forest configuration uses:
+
+```text
+n_estimators = 200
+max_depth = 30
+min_samples_split = 2
+min_samples_leaf = 1
+max_features = auto
+```
 
 ---
 
-### 🔹 **4. ROC Curve**
-- The **Multi-class ROC Curve** evaluates classification performance.
-  ![ROC Curve](Image/Multi_Class_ROC_Curve.png)
+## Results
+
+| Classifier | Precision | Recall | F1 Score | Accuracy |
+|---|---:|---:|---:|---:|
+| Random Forest | 0.73 | 0.74 | 0.73 | 74.45% |
+| SVM | 0.45 | 0.48 | 0.45 | 47.88% |
+| K-Nearest Neighbors | 0.64 | 0.65 | 0.64 | 65.31% |
+| Decision Tree | 0.63 | 0.63 | 0.63 | 63.47% |
+
+### Main finding
+
+Random Forest produced the strongest overall performance, achieving **74.45% accuracy** and outperforming the other tested classifiers.
+
 ---
 
-## 📜 How to Run
-### **🔧 Installation**
-1. **Clone this repository**:
-   ```bash
-   git clone https://github.com/ekitsoulis/Wine-Quality-Classification.git
-   cd Wine-Quality-Classification
+## Interpretation
+
+The most influential features were:
+
+1. Alcohol
+2. Sulphates
+3. Citric acid
+
+These features were more informative for classification than several lower-impact physicochemical variables.
+
+The model performed better on clearly separated quality groups, while Poor and Average wines were harder to distinguish because their chemical profiles overlap more strongly.
+
+---
+
+## Visual outputs
+
+### Quality distribution before preprocessing
+
+![Quality Distribution Before](Image/Quality_Score_Distribution_Before.png)
+
+### Quality distribution after SMOTE
+
+![Quality Distribution After](Image/Quality_Score_Distribution_After.png)
+
+### Correlation heatmap
+
+![Correlation Heatmap](Image/Correlation_Heatmap.png)
+
+### Feature importance
+
+![Feature Importance](Image/Feature_Importance_Chart.png)
+
+### Multi-class ROC curve
+
+![ROC Curve](Image/Multi_Class_ROC_Curve.png)
+
+---
+
+## Repository structure
+
+```text
+.
+├── Project_COS_624.ipynb
+├── Image/
+│   ├── Correlation_Heatmap.png
+│   ├── Feature_Importance_Chart.png
+│   ├── Multi_Class_ROC_Curve.png
+│   ├── Quality_Score_Distribution_After.png
+│   └── Quality_Score_Distribution_Before.png
+├── README.md
+└── requirements.txt
+```
+
+---
+
+## How to run
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ekitsoulis/Wine-Quality-Classification.git
+cd Wine-Quality-Classification
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+```bash
+# Windows
+.venv\Scripts\activate
+
+# macOS/Linux
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the notebook
+
+```bash
+jupyter notebook Project_COS_624.ipynb
+```
+
+---
+
+## Limitations
+
+- The dataset is relatively small and structured, so the project is best viewed as a classical ML workflow demonstration.
+- Wine quality is partly subjective, while the model only uses physicochemical measurements.
+- The four-class target transformation simplifies the original score distribution.
+- SMOTE helps with imbalance but can also create synthetic samples that may not fully represent real-world wine profiles.
+
+---
+
+## Future improvements
+
+- Add cross-validation results.
+- Add confusion matrices per model.
+- Compare macro-F1 and weighted-F1 more explicitly.
+- Add a cleaner `src/` pipeline instead of notebook-only execution.
+- Build a small Streamlit demo for interactive prediction.
+- Merge this project conceptually with the MLP version to compare classical ML vs neural-network performance.
+
+---
+
+## Portfolio relevance
+
+This project demonstrates:
+
+- Data preprocessing
+- Feature engineering
+- Class-imbalance handling
+- Model comparison
+- Hyperparameter tuning
+- Model interpretation
+- Clear communication of machine-learning results
+
+It is suitable as a supporting portfolio project for data analyst, BI analyst, and junior machine-learning roles.
